@@ -1,6 +1,5 @@
 import { getTemplateSrv } from '@grafana/runtime';
-import { CodeEditorSuggestionItem, CodeEditorSuggestionItemKind, InlineField } from '@grafana/ui';
-import { AutosizeCodeEditor } from '@volkovlabs/components';
+import { CodeEditor, CodeEditorSuggestionItem, CodeEditorSuggestionItemKind, InlineField } from '@grafana/ui';
 /**
  * Monaco
  */
@@ -86,7 +85,7 @@ export const CustomValuesEditor = ({ model, onChange }: Props) => {
   return (
     <>
       <InlineField grow={true} data-testid={TEST_IDS.customValuesEditor.root}>
-        <AutosizeCodeEditor
+        <CodeEditor
           value={model?.meta?.custom?.customCode || CUSTOM_CODE}
           language={CodeLanguage.JAVASCRIPT}
           height={300}
